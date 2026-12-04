@@ -19,7 +19,7 @@ export function FundraisingGauge({ percent, goal, href }: FundraisingGaugeProps)
   const skew = Math.atan(Math.tan(40 * Math.PI / 180) * height / (2 * radius));
   const outer = radius + height / 2;
   const inner = radius - height / 2;
-  const point = (r: number, t: number) => `${315 + r * Math.cos(t)} ${288 + r * Math.sin(t)}`;
+  const point = (r: number, t: number) => `${(315 + r * Math.cos(t)).toFixed(3)} ${(288 + r * Math.sin(t)).toFixed(3)}`;
   const lit = Math.max(0, Math.min(count, Math.round((percent / 100) * count)));
   const numberRef = useRef<SVGTextElement>(null);
   const [digitWidth, setDigitWidth] = useState(184);
@@ -44,7 +44,7 @@ export function FundraisingGauge({ percent, goal, href }: FundraisingGaugeProps)
       aria-label={`Fund our first Miata: ${percent}% of ${goalLabel} goal`}
       className="group/gauge block w-full max-w-[24rem] cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
     >
-      <svg viewBox="0 0 636 491" className="pointer-events-none block h-auto w-full overflow-visible" aria-hidden="true">
+      <svg viewBox="60 48 510 405" className="pointer-events-none block h-auto w-full overflow-visible" aria-hidden="true">
         <defs>
           <linearGradient id={`${gradientId}-display`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="150" y2="388">
             <stop offset="0%" stopColor="var(--ccr-garnet)" />

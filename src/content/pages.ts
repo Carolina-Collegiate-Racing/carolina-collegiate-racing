@@ -78,7 +78,7 @@ export const schedulePage = {
     "Verified team activities, meetings, and competition information.",
   meta: [
     { label: "Circuit racing", value: "MX-5 Cup procurement" },
-    { label: "Sim racing", value: "CRS iRacing" },
+    { label: "Sim racing", value: "CRS iRacing & 2026 NAIR" },
   ],
   emptyLabel: "Upcoming",
   emptyHeading: "No activities on the calendar yet.",
@@ -90,7 +90,7 @@ export const schedulePage = {
     {
       title: "Sim racing",
       detail:
-        "CCR is currently competing in the CRS iRacing Championship as part of its ongoing sim racing development.",
+        "CCR competes in the CRS iRacing Championship and the 2026 NAIR Championship as part of its ongoing sim racing development.",
     },
     {
       title: "Wheel-to-wheel circuit racing",

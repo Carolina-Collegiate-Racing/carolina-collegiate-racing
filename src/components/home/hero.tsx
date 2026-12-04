@@ -1,15 +1,11 @@
 import Link from "next/link";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { GradientHeadingText } from "@/components/ui/gradient-heading-text";
-import { FundraisingGauge } from "@/components/home/fundraising-gauge";
 import { HeroParallaxImage } from "@/components/home/hero-parallax-image";
 import { heroContent } from "@/content/home";
-import { fundraisingLink } from "@/content/site";
-import { getFundraisingProgress } from "@/lib/cms/data";
 import { teamPhotos } from "@/content/photos";
 
-export async function Hero() {
-  const fundraising = await getFundraisingProgress();
+export function Hero() {
   return (
     <section
       id="top"
@@ -41,7 +37,7 @@ export async function Hero() {
       </div>
 
       <div className="shell relative flex flex-1 flex-col pb-10 pt-8 sm:pb-12 lg:pb-10 lg:pt-20 xl:pt-24">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:flex-1 lg:gap-8">
+        <div className="grid gap-6 lg:flex-1">
         <div className="max-w-[46rem] self-start">
           {/* <p className="intro-rise flex flex-col gap-1.5">
             <span className="text-[13px] font-medium uppercase tracking-[0.16em] text-white">
@@ -83,16 +79,14 @@ export async function Hero() {
             </ArrowLink>
             <Link
               href={heroContent.tertiaryCta.href}
-              className="inline-flex min-h-11 items-center gap-2 px-1 text-[12px] font-medium uppercase tracking-[0.14em] text-white/40 transition-colors hover:text-white focus-visible:text-white motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="inline-flex min-h-11 items-center justify-center gap-2 px-1 text-[12px] sm:justify-start font-medium uppercase tracking-[0.14em] text-white/40 transition-colors hover:text-white focus-visible:text-white motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               {heroContent.tertiaryCta.label}
               <span aria-hidden="true">↓</span>
             </Link>
           </div>
         </div>
-          <div className="flex justify-center lg:-mr-[38px] lg:mb-10 lg:self-end lg:justify-end" data-reveal>
-            {fundraising ? <FundraisingGauge {...fundraising} href={fundraisingLink} /> : null}
-          </div>
+
         </div>
 
         <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-white/20 pt-5 sm:grid-cols-3 sm:gap-8 lg:mt-5 lg:pt-6 lg:pb-4">

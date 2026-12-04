@@ -63,7 +63,7 @@ export const programContent = {
       kicker: "Active arena",
       name: "Sim racing",
       detail:
-        "CCR is currently competing in the CRS iRacing Championship as part of its ongoing racecraft development.",
+        "CCR competes in the CRS iRacing Championship and the 2026 NAIR Championship as part of its ongoing racecraft development.",
     },
     {
       index: "02",

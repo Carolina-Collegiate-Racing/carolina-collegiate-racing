@@ -1,7 +1,15 @@
+import { FloatingFundraising } from "@/components/home/floating-fundraising";
+import { fundraisingLink } from "@/content/site";
+import { getFundraisingProgress } from "@/lib/cms/data";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ScrollReveal } from "@/components/layout/scroll-reveal";
 import { Suspense } from "react";
+
+async function FundraisingCard() {
+  const fundraising = await getFundraisingProgress();
+  return fundraising ? <FloatingFundraising {...fundraising} href={fundraisingLink} /> : null;
+}
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return <>
@@ -20,5 +28,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           </ScrollReveal>
         </div>
         <SiteFooter />
+        <Suspense fallback={null}>
+          <FundraisingCard />
+        </Suspense>
   </>;
 }

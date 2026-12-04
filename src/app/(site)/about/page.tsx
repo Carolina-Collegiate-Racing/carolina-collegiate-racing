@@ -121,7 +121,7 @@ export default function AboutPage() {
                 { label: "Vehicle focus", value: "Mazda MX-5 Miatas" },
                 {
                     label: "Sim racing",
-                    value: "CRS iRacing Championship",
+                    value: "CRS iRacing and 2026 NAIR Championships",
                   },
                   { label: "Circuit racing", value: "MX-5 Cup procurement" },
                 ].map((item) => (
