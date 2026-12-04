@@ -3,11 +3,11 @@ import { connection } from "next/server";
 import { getEvents } from "@/lib/cms/data";
 
 export async function getScheduleData() {
+  await connection();
   if (
     process.env.NODE_ENV === "development" &&
     process.env.CCR_ENABLE_EVENT_FIXTURE === "true"
   ) {
-    await connection();
     const { getDevelopmentEventFixtures, getEasternDate } = await import(
       "@/content/events/development-fixtures"
     );
@@ -29,7 +29,6 @@ export async function getScheduleData() {
     };
   }
 
-  await connection();
   return {
     events: publishedEvents,
     now: new Date().toISOString(),

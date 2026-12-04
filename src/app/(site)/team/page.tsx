@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import Image from "next/image";
 import { getTeamRoster } from "@/lib/cms/data";
 import { CtaSection } from "@/components/layout/cta-section";
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default async function TeamPage() {
+  await connection();
   const roster = await getTeamRoster();
   const teamSectionLinks = [
     { id: "member-profiles", label: "Our Roster" },

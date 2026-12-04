@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { AlbumGallery } from "@/components/gallery/album-gallery";
 import { PageSection } from "@/components/layout/page-section";
 import { SectionScrollspy } from "@/components/layout/section-scrollspy";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default async function GalleryPage() {
+  await connection();
   const albums = await getGalleryAlbums();
   return (
     <main id="main-content">
