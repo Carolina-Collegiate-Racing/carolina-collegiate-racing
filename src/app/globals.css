@@ -418,3 +418,18 @@ dialog.modal-surface::backdrop {
     display: block;
   }
 }
+
+@property --scrollspy-progress {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.scrollspy-track {
+  background: linear-gradient(to bottom, #cc2e40 var(--scrollspy-progress), rgb(255 255 255 / 40%) var(--scrollspy-progress));
+  transition: --scrollspy-progress 300ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollspy-track { transition: none; }
+}

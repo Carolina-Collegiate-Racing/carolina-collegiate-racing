@@ -71,7 +71,7 @@ export const schemaTypes = [
         type: "object", name: "rosterGroup", fields: [
           text("name", "Group name"),
           { name: "members", title: "Members (drag to reorder)", type: "array", validation: required, of: [{
-            type: "object", name: "teamMember", fields: [text("name", "Name"), text("position", "Position"), image("portrait", "Portrait (optional)")],
+            type: "object", name: "teamMember", fields: [text("name", "Name"), text("position", "Position"), image("portrait", "Portrait (optional)"), { name: "linkedinUrl", title: "LinkedIn profile URL (optional)", type: "url", validation: (Rule) => Rule.uri({ scheme: ["https"] }) }],
             preview: { select: { title: "name", subtitle: "position", media: "portrait" } },
           }] },
         ], preview: { select: { title: "name" } },

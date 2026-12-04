@@ -23,7 +23,7 @@ export const albumsQuery = defineQuery(`*[_type == "galleryAlbum"] | order(order
 export const rosterQuery = defineQuery(`*[_type == "teamRoster" && _id == "teamRoster"][0]{
   photo${image}, "groups": coalesce(groups[]{
     "id": "group-" + _key, name, "members": coalesce(members[]{
-      "id": _key, name, position, portrait${image}
+      "id": _key, name, position, linkedinUrl, portrait${image}
     }, [])
   }, [])
 }`);

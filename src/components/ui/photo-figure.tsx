@@ -1,7 +1,7 @@
 import Image from "next/image";
-import type { TeamPhoto } from "@/content/photos";
+import type { ContentImage } from "@/lib/cms/models";
 
-export function PhotoFigure({ photo, sizes, className = "" }: { photo: TeamPhoto; sizes: string; className?: string }) {
+export function PhotoFigure({ photo, sizes, className = "" }: { photo: ContentImage; sizes: string; className?: string }) {
   return (
     <figure className={`relative isolate overflow-hidden rounded-[var(--radius-md)] border border-white/10 bg-graphite ${className}`}>
       <Image

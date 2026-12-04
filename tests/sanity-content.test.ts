@@ -66,3 +66,29 @@ test("gallery resolves crop, captions and credits while omitting removed assets"
   assert.equal(photo.credit?.name, "Credit");
   assert.equal(photo.placeholder, true);
 });
+
+test("team photo preserves the full original image despite CMS crop settings", () => {
+  const photo = {
+    alt: "Team photo",
+    crop: { top: 0.2, bottom: 0.2, left: 0.1, right: 0.1 },
+    asset: {
+      _id: "image-0123456789012345678901234567890123456789-1000x800-jpg",
+      url: "https://cdn.sanity.io/images/cmscheck/production/test.jpg",
+      metadata: { dimensions: { width: 1000, height: 800 } },
+    },
+  };
+  const roster = parse.roster.parse({ photo, groups: [] });
+  assert.equal(roster.photo?.width, 1000);
+  assert.equal(roster.photo?.height, 800);
+  assert.equal(roster.photo?.src, photo.asset.url);
+});
+
+test("roster supports optional LinkedIn links and rejects unsafe URLs", () => {
+  const member = { id: "member", name: "Member", position: "Driver", portrait: null };
+  const record = (linkedinUrl: string | null) => ({ photo: null, groups: [
+    { id: "group", name: "Team", members: [{ ...member, linkedinUrl }] },
+  ] });
+  assert.equal(parse.roster.parse(record(null)).groups[0].members[0].linkedinUrl, undefined);
+  assert.equal(parse.roster.parse(record("https://www.linkedin.com/in/member/")).groups[0].members[0].linkedinUrl, "https://www.linkedin.com/in/member/");
+  assert.equal(parse.roster.safeParse(record("javascript:alert(1)")).success, false);
+});

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 type ScrollspyItem = {
   id: string;
@@ -102,19 +102,10 @@ export function SectionScrollspy({ items }: SectionScrollspyProps) {
       className="section-scrollspy scale-96 hover:scale-100 fixed left-4 hover:left-5.5 top-1/2 z-40 max-h-[calc(100dvh-3rem)] transition-all -translate-y-1/2 overflow-y-auto duration-300 ease-in-out"
     >
       <div className="group/scrollspy relative w-10 hover:w-max focus-within:w-max [interpolate-size:allow-keywords] overflow-hidden rounded-lg bg-black/85 py-1.5 pr-4 backdrop-blur-sm transition-[width] duration-300 ease-in-out">
-        {/* Background progress line */}
         <span
           aria-hidden="true"
-          className="absolute bottom-[1.875rem] left-[1.15rem] top-[1.875rem] w-0.5 bg-white/40"
-        />
-
-        {/* Active progress line */}
-        <span
-          aria-hidden="true"
-          className="absolute left-[1.15rem] top-[1.875rem] w-0.5 bg-[#CC2E40] transition-[height] duration-300 ease-out"
-          style={{
-            height: `calc((100% - 3.75rem) * ${progress / 100})`,
-          }}
+          className="scrollspy-track absolute bottom-[1.875rem] left-[1.15rem] top-[1.875rem] w-0.5"
+          style={{ "--scrollspy-progress": `${progress}%` } as CSSProperties}
         />
 
         <ol className="w-max">

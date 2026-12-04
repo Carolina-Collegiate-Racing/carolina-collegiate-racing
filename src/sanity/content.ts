@@ -20,13 +20,16 @@ const imageInput = z.object({
 
 export function createContentParsers(config: { projectId: string; dataset: string }) {
   const builder = createImageUrlBuilder(config);
-  const image = (ratio?: number) => imageInput.transform((value, context): ContentImage | undefined => {
+  const image = (ratio?: number, useOriginal = false) => imageInput.transform((value, context): ContentImage | undefined => {
     if (!value?.asset) return undefined;
     if (!value.alt?.trim()) {
       context.addIssue({ code: "custom", message: "Uploaded images require alternative text." });
       return z.NEVER;
     }
     const original = value.asset.metadata.dimensions;
+    if (useOriginal) {
+      return { src: value.asset.url, width: original.width, height: original.height, alt: value.alt };
+    }
     const crop = value.crop;
     const width = Math.max(1, Math.round(original.width * (1 - (crop?.left ?? 0) - (crop?.right ?? 0))));
     const height = ratio ? Math.max(1, Math.round(width / ratio)) : Math.max(1, Math.round(original.height * (1 - (crop?.top ?? 0) - (crop?.bottom ?? 0))));
@@ -67,9 +70,9 @@ export function createContentParsers(config: { projectId: string; dataset: strin
   }));
 
   const roster = z.object({
-    photo: image(21 / 9),
+    photo: image(undefined, true),
     groups: z.array(z.object({
-      id: nonempty, name: nonempty, members: z.array(z.object({ id: nonempty, name: nonempty, position: nonempty, portrait: image(4 / 5) })),
+      id: nonempty, name: nonempty, members: z.array(z.object({ id: nonempty, name: nonempty, position: nonempty, linkedinUrl: optional(z.url({ protocol: /^https$/ })), portrait: image(4 / 5) })),
     })),
   }).nullable().transform((value) => ({ ...(value ?? { photo: undefined, groups: [] }), isPlaceholder: false }));
 
