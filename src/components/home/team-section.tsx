@@ -1,7 +1,8 @@
 import { ArrowLink } from "@/components/ui/arrow-link";
-import { PhotoPlaceholder } from "@/components/ui/photo-placeholder";
+import { PhotoFigure } from "@/components/ui/photo-figure";
 import { SectionLabel } from "@/components/ui/section-label";
 import { teamContent } from "@/content/home";
+import { teamPhotos } from "@/content/photos";
 
 export function TeamSection() {
   return (
@@ -47,10 +48,11 @@ export function TeamSection() {
           </div>
 
           <div className="lg:col-span-6">
-            <PhotoPlaceholder
-                label="Team portrait"
-                aspectClassName="aspect-[16/10] lg:aspect-[4/3]"
-              />
+            <PhotoFigure
+              photo={teamPhotos.meetingDiscussion}
+              sizes="(min-width: 90rem) 40rem, (min-width: 64rem) 45vw, 91vw"
+              captionClassName="text-white/80"
+            />
           </div>
         </div>
         <div className="mt-12 border-t border-white/20 pt-6">

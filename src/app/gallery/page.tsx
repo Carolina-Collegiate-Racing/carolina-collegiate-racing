@@ -4,14 +4,15 @@ import { PageIntro } from "@/components/layout/page-intro";
 import { PageSection } from "@/components/layout/page-section";
 import { SectionScrollspy } from "@/components/layout/section-scrollspy";
 import { ArrowLink } from "@/components/ui/arrow-link";
-import { PhotoPlaceholder } from "@/components/ui/photo-placeholder";
+import { PhotoFigure } from "@/components/ui/photo-figure";
 import { galleryPage } from "@/content/pages";
+import { teamPhotos } from "@/content/photos";
 import { contact, gallerySectionLinks, mailto } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Gallery",
   description:
-    "Approved team and vehicle photography from Carolina Collegiate Racing, published as it becomes available.",
+    "Photos from Carolina Collegiate Racing team meetings and campus outreach.",
 };
 
 export default function GalleryPage() {
@@ -23,7 +24,7 @@ export default function GalleryPage() {
         label={galleryPage.label}
         title={galleryPage.title}
         intro={galleryPage.intro}
-        tone = "garnet"
+        tone="garnet"
         actions={
           <ArrowLink href={contact.instagramUrl} variant="outline">
             Follow on Instagram
@@ -34,16 +35,14 @@ export default function GalleryPage() {
       <PageSection
         id="gallery"
         tone="smoke"
-        label={galleryPage.emptyLabel}
-        title={galleryPage.emptyHeading}
-        intro={galleryPage.emptyBody}
+        title={galleryPage.photoHeading}
       >
-        <div className="grid gap-4 sm:grid-cols-3">
-          {galleryPage.categories.map((category) => (
-            <PhotoPlaceholder
-              key={category.title}
-              label={category.title}
-              aspectClassName="aspect-[4/3]"
+        <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:gap-y-10">
+          {Object.values(teamPhotos).map((photo) => (
+            <PhotoFigure
+              key={photo.src}
+              photo={photo}
+              sizes="(min-width: 90rem) 40rem, (min-width: 40rem) 46vw, 91vw"
             />
           ))}
         </div>

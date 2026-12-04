@@ -4,7 +4,9 @@ import { PageIntro } from "@/components/layout/page-intro";
 import { PageSection } from "@/components/layout/page-section";
 import { SectionScrollspy } from "@/components/layout/section-scrollspy";
 import { ArrowLink } from "@/components/ui/arrow-link";
+import { PhotoFigure } from "@/components/ui/photo-figure";
 import { joinPage } from "@/content/pages";
+import { teamPhotos } from "@/content/photos";
 import { contact, joinSectionLinks, mailto } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -78,7 +80,7 @@ export default function JoinPage() {
         intro={joinPage.howBody}
       >
         <div className="grid gap-8 border-t border-black/15 pt-6 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <a
               href={mailto(contact.joinSubject)}
               className="heading-support group inline-flex max-w-full items-start gap-4 break-all text-[clamp(1.5rem,3.4vw,2.75rem)] text-black transition-colors hover:text-red focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
@@ -94,21 +96,25 @@ export default function JoinPage() {
             <p className="mt-4 max-w-xl text-[13px]/[1.65] text-black/65">
               {joinPage.note}
             </p>
-          </div>
-
-          <div className="lg:col-span-5">
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-black/60">
+            <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.16em] text-black/60">
               Instagram
             </p>
             <a
               href={contact.instagramUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-0 inline-flex min-h-11 items-center gap-2 text-[25px] font-bold text-blacktransition-colors hover:text-black focus-visible:outline-2 hover:text-red  focus-visible:outline-offset-4 focus-visible:outline-black"
+              className="inline-flex min-h-11 max-w-full items-baseline gap-2 break-all text-[25px] font-bold text-black transition-colors hover:text-red focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
             >
               {contact.instagramHandle}
               <span aria-hidden="true">↗</span>
             </a>
+          </div>
+
+          <div className="lg:col-span-5">
+            <PhotoFigure
+              photo={teamPhotos.recruitment}
+              sizes="(min-width: 90rem) 32rem, (min-width: 64rem) 36vw, 91vw"
+            />
           </div>
         </div>
       </PageSection>

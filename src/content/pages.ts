@@ -186,32 +186,5 @@ export const galleryPage = {
   title: "Photo & video gallery",
   intro:
     "A place for photographs and video from Carolina Collegiate Racing.",
-  emptyLabel: "Gallery",
-  emptyHeading: "No gallery items yet.",
-  emptyBody:
-    "This space is for photography and video from Carolina Collegiate Racing.",
-  categoriesLabel: "Planned areas",
-  categories: [
-    {
-      title: "Race weekends",
-      detail: "Competition and trackside photography.",
-    },
-    {
-      title: "Workshop",
-      detail: "Vehicle preparation and technical work.",
-    },
-    {
-      title: "The team",
-      detail: "Members and team activities.",
-    },
-    {
-      title: "Education & outreach",
-      detail: "Members and team activities.",
-    },
-    {
-      title: "Fundraising & sponsorship",
-      detail: "Members and team activities.",
-    },
-  ],
-  primaryCta: { label: "Follow on Instagram", href: "" },
+  photoHeading: "Team meetings & outreach",
 } as const;
