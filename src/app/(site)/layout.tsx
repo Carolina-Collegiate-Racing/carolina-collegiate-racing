@@ -5,8 +5,10 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ScrollReveal } from "@/components/layout/scroll-reveal";
 import { Suspense } from "react";
+import { connection } from "next/server";
 
 async function FundraisingCard() {
+  await connection();
   const fundraising = await getFundraisingProgress();
   return fundraising ? <FloatingFundraising {...fundraising} href={fundraisingLink} /> : null;
 }
