@@ -200,7 +200,7 @@ export function ZoomablePhoto({ photo, previousPhoto, pendingPhoto, onReady, onL
               key={image.id}
               aria-hidden={isCurrent ? undefined : true}
               data-photo-layer={isCurrent ? "current" : isPending ? "pending" : "previous"}
-              className="gallery-photo-layer pointer-events-none absolute inset-0 bg-graphite"
+              className="gallery-photo-layer pointer-events-none absolute inset-0 rounded-[var(--radius-md)] bg-graphite"
               data-crossfade={isCurrent && previousPhoto ? "" : undefined}
               onAnimationEnd={isCurrent ? onFadeEnd : undefined}
             >
