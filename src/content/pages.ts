@@ -26,7 +26,7 @@ export const aboutPage = {
   engineeringBody:
     "A racing program depends on many kinds of work, from vehicle systems and data to logistics and communications. CCR connects students' skills and interests with motorsport.",
   primaryCta: { label: "Inside the team", href: "/team" },
-  secondaryCta: { label: "Join CCR", href: "/join" },
+  secondaryCta: { label: "Join CCR", href: "https://tally.so/r/PR5LAd" },
 } as const;
 
 const placeholderTeamMembers = ["01", "02", "03", "04"].map((id) => ({
@@ -83,7 +83,7 @@ export const teamPage = {
   ],
   photoLabel: "Team portrait",
   workshopLabel: "Workshop and preparation",
-  primaryCta: { label: "Join the team", href: "/join" },
+  primaryCta: { label: "Join the team", href: "https://tally.so/r/PR5LAd" },
   secondaryCta: { label: "Back to the program", href: "/#program" },
 } as const;
 
@@ -146,45 +146,9 @@ export const partnersPage = {
   primaryCta: { label: "Email CCR", href: "" },
 } as const;
 
-export const joinPage = {
-  index: "05",
-  label: "Join CCR",
-  title: "Join the team.",
-  intro:
-    "Membership is open to University of South Carolina students and faculty. Contribute across the work of establishing a racing program.",
-  opportunitiesLabel: "Where you can help",
-  opportunitiesHeading: "There is work across the program.",
-  opportunities: [
-    {
-      title: "Engineering & build",
-      detail:
-        "Help prepare the car, understand its systems, and solve the problems that come with building a race program.",
-    },
-    {
-      title: "Operations & logistics",
-      detail:
-        "Keep the work organized, prepare equipment, and help the team operate like a race team.",
-    },
-    {
-      title: "Communications & partnerships",
-      detail:
-        "Share updates about the build and develop relationships with the motorsport community.",
-    },
-  ],
-  howLabel: "How to get involved",
-  howHeading: "Start with an email.",
-  howBody:
-    "Tell the team about your interests and ask about current ways to get involved.",
-  note: "Email is the current contact for membership questions.",
-  primaryCta: { label: "Garnet Gate", href: "" },
-  secondaryCta: { label: "Email us", href: "" },
-} as const;
-
 export const galleryPage = {
   index: "06",
   label: "Gallery",
   title: "Photo & video gallery",
-  intro:
-    "A place for photographs and video from Carolina Collegiate Racing.",
-  photoHeading: "Team meetings & outreach",
+  intro: "Browse Carolina Collegiate Racing albums by activity.",
 } as const;

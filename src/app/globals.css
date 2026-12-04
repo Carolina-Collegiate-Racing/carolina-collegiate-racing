@@ -84,6 +84,28 @@
     color: var(--ccr-white);
   }
 
+  :where(
+    a[href],
+    button:enabled,
+    summary,
+    select:enabled,
+    input:is([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"]):enabled,
+    label:has(:is(select, input[type="checkbox"], input[type="radio"]):enabled)
+  ):not(:where([aria-disabled="true"])) {
+    cursor: pointer;
+  }
+
+  :where(
+    input:not([type]):enabled,
+    input:is([type="text"], [type="search"], [type="email"], [type="password"], [type="tel"], [type="url"], [type="number"]):enabled,
+    textarea:enabled,
+    [contenteditable=""],
+    [contenteditable="true"],
+    [contenteditable="plaintext-only"]
+  ) {
+    cursor: text;
+  }
+
   :focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 4px;
@@ -295,10 +317,6 @@
     -webkit-text-stroke: 1.5px var(--ccr-red);
   }
 
-  .intro-rise {
-    animation: intro-rise 720ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
-  }
-
   .mobile-nav-enter {
     animation: mobile-nav-in 180ms ease-out both;
   }
@@ -313,14 +331,54 @@
   }
 }
 
-@keyframes intro-rise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 24px, 0);
+.modal-backdrop,
+dialog.modal-surface::backdrop {
+  background-color: rgb(0 0 0 / 74%);
+  backdrop-filter: blur(7px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .modal-surface {
+    animation: modal-fade-in 220ms ease-out both;
   }
+
+  .modal-surface[data-modal-phase="closing"],
+  [data-modal-phase="closing"] > .modal-surface {
+    animation: modal-fade-out 220ms ease-in both;
+  }
+
+  .modal-backdrop,
+  dialog.modal-surface::backdrop {
+    animation: modal-backdrop-in 220ms ease-out both;
+  }
+
+  .modal-backdrop[data-modal-phase="closing"],
+  dialog.modal-surface[data-modal-phase="closing"]::backdrop {
+    animation: modal-backdrop-out 220ms ease-in both;
+  }
+}
+
+@keyframes modal-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes modal-backdrop-in {
+  from {
+    background-color: transparent;
+    backdrop-filter: blur(0);
+  }
+}
+
+@keyframes modal-backdrop-out {
   to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
+    background-color: transparent;
+    backdrop-filter: blur(0);
   }
 }
 

@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { GradientHeadingText } from "@/components/ui/gradient-heading-text";
+import { FundraisingGauge } from "@/components/home/fundraising-gauge";
 import { HeroParallaxImage } from "@/components/home/hero-parallax-image";
 import { heroContent } from "@/content/home";
+import { teamPhotos } from "@/content/photos";
 
 export function Hero() {
   return (
@@ -13,10 +15,10 @@ export function Hero() {
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full">
         <HeroParallaxImage
-          src="/images/miata_background.webp"
-          alt="Illustrative image of a Mazda Miata race car on a racetrack."
+          src={teamPhotos.classroomPresentation.src}
+          alt={teamPhotos.classroomPresentation.alt}
           sizes="100vw"
-          className="object-[62%_58%] lg:object-[90%_55%]"
+          className="object-center !transform-none"
         />
         <div
           aria-hidden="true"
@@ -24,7 +26,7 @@ export function Hero() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 hidden bg-[linear-gradient(180deg,rgba(0,0,0,0.3)_0%,transparent_28%,transparent_70%,rgba(0,0,0,0.45)_100%)] lg:block"
+          className="absolute inset-0 hidden bg-[linear-gradient(180deg,rgba(0,0,0,0.3)_0%,transparent_28%,rgba(0,0,0,0.25)_52%,rgba(0,0,0,0.8)_100%)] lg:block"
         />
         <div
           aria-hidden="true"
@@ -36,7 +38,8 @@ export function Hero() {
       </div>
 
       <div className="shell relative flex flex-1 flex-col pb-10 pt-8 sm:pb-12 lg:pb-10 lg:pt-20 xl:pt-24">
-        <div className="max-w-[46rem]">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:flex-1 lg:gap-8">
+        <div className="max-w-[46rem] self-start">
           {/* <p className="intro-rise flex flex-col gap-1.5">
             <span className="text-[13px] font-medium uppercase tracking-[0.16em] text-white">
               {heroContent.name}
@@ -51,50 +54,45 @@ export function Hero() {
             className="heading-hero mt-6 text-[clamp(4rem,9.2vw,9rem)] text-white sm:mt-8"
           >
             <span
-              className="intro-rise block"
-              style={{ animationDelay: "80ms" }}
+              className="scroll-reveal-target block"
             >
               {heroContent.heading[0]}
             </span>
             <GradientHeadingText
-              className="intro-rise block text-red"
-              style={{ animationDelay: "160ms" }}
+              className="scroll-reveal-target block text-red"
             >
               {heroContent.heading[1]}
             </GradientHeadingText>
           </h1>
 
           <p
-            className="intro-rise mt-6 max-w-[34rem] text-[17px]/[1.7] text-white/80 sm:mt-8 sm:text-[18px]/[1.65] lg:max-w-[32rem]"
-            style={{ animationDelay: "260ms" }}
+            className="mt-6 max-w-[34rem] text-[17px]/[1.7] text-white/80 sm:mt-8 sm:text-[18px]/[1.65] lg:max-w-[32rem]"
           >
             {heroContent.description}
           </p>
 
           <div
-            className="intro-rise mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
-            style={{ animationDelay: "340ms" }}
+            data-reveal
+            className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-7"
           >
             <ArrowLink href={heroContent.primaryCta.href}>
               {heroContent.primaryCta.label}
             </ArrowLink>
-            <ArrowLink href={heroContent.secondaryCta.href} variant="outline">
-              {heroContent.secondaryCta.label}
-            </ArrowLink>
-          </div>
-
-          <div className="intro-rise mt-4 flex justify-center sm:justify-start" style={{ animationDelay: "420ms" }}>
             <Link
               href={heroContent.tertiaryCta.href}
-              className="inline-flex min-h-11 items-center gap-2 px-1 text-[12px] font-medium uppercase tracking-[0.14em] text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="inline-flex min-h-11 items-center gap-2 px-1 text-[12px] font-medium uppercase tracking-[0.14em] text-white/40 transition-colors hover:text-white focus-visible:text-white motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               {heroContent.tertiaryCta.label}
               <span aria-hidden="true">↓</span>
             </Link>
           </div>
         </div>
+          <div className="flex justify-center lg:-mr-[38px] lg:mb-10 lg:self-end lg:justify-end" data-reveal>
+            <FundraisingGauge {...heroContent.fundraising} />
+          </div>
+        </div>
 
-        <dl className="mt-10 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-white/20 pt-5 sm:mt-12 sm:grid-cols-3 sm:gap-8 lg:mt-auto lg:pt-6 lg:pb-4">
+        <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-white/20 pt-5 sm:grid-cols-3 sm:gap-8 lg:mt-5 lg:pt-6 lg:pb-4">
           {heroContent.facts.map((fact) => (
             <div key={fact.label}>
               <dt className="text-[10.5px] font-medium uppercase tracking-[0.16em] text-white/65">

@@ -1,10 +1,17 @@
 export const teamPhotos = {
+  cockySimrig: {
+    src: "/images/cocky-simrig.jpg",
+    width: 2400,
+    height: 1792,
+    alt: "Cocky using a racing simulator.",
+    caption: "Cocky on the sim rig",
+  },
   recruitment: {
     src: "/images/campus-recruitment-table.webp",
     width: 2000,
     height: 1499,
     alt: "Two people pose behind a table displaying a racing helmet and CCR flyers.",
-    caption: "Campus recruitment table",
+    caption: "Ethan Mizner, President (left), and Dylan Correia, Vice President (right)",
   },
   classroomPresentation: {
     src: "/images/team-classroom-presentation.webp",

@@ -101,6 +101,7 @@ export function MobileNav() {
         <div
           ref={panelRef}
           id="mobile-navigation"
+          data-reveal-region
           role="dialog"
           aria-modal="true"
           aria-labelledby="mobile-navigation-title"
@@ -108,7 +109,7 @@ export function MobileNav() {
         >
           <div className="min-h-full">
             <div aria-hidden="true" className="h-1 bg-red" />
-            <div className="shell flex h-16 items-center justify-between border-b border-white/10 sm:h-20">
+            <div data-reveal className="shell flex h-16 items-center justify-between border-b border-white/10 sm:h-20">
               <Link
                 href="/"
                 aria-label="Carolina Collegiate Racing home"
@@ -146,7 +147,7 @@ export function MobileNav() {
                       (item.href !== "/" && pathname.startsWith(item.href));
 
                     return (
-                      <li key={item.href} className="border-b border-white/10">
+                      <li key={item.href} data-reveal className="border-b border-white/10">
                         <Link
                           href={item.href}
                           onClick={() => closeMenu()}
@@ -169,7 +170,7 @@ export function MobileNav() {
                 </ul>
               </nav>
 
-              <div className="mt-9 grid gap-6">
+              <div data-reveal className="mt-9 grid gap-6">
                 <div>
                   <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-white/65">
                     Contact

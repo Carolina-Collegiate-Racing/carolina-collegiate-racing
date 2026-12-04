@@ -1,6 +1,7 @@
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { GradientHeadingText } from "@/components/ui/gradient-heading-text";
-import { PhotoPlaceholder } from "@/components/ui/photo-placeholder";
+import { PhotoFigure } from "@/components/ui/photo-figure";
+import { teamPhotos } from "@/content/photos";
 import { SectionLabel } from "@/components/ui/section-label";
 import { programContent } from "@/content/home";
 import { contact } from "@/content/site";
@@ -39,28 +40,21 @@ export function ProgramSection() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
-            <PhotoPlaceholder
-              label="Workshop / vehicle preparation"
-              aspectClassName="aspect-[4/3] lg:aspect-[16/9]"
+        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-8">
+          <div className="order-1 lg:relative lg:col-span-7">
+            <PhotoFigure
+              photo={teamPhotos.cockySimrig}
+              className="lg:absolute lg:inset-0"
+              sizes="(min-width: 90rem) 46rem, (min-width: 64rem) 53vw, 91vw"
             />
 
-            <div className="mt-8 grid gap-4 border-l-2 border-red pl-5 sm:grid-cols-[1.1fr_0.9fr] sm:gap-8">
-              <p className="heading-support text-[clamp(1.7rem,2.8vw,2.5rem)] text-white">
-                {programContent.buildHeading}
-              </p>
-              <p className="text-[14px]/[1.7] text-white/65">
-                {programContent.buildNote}
-              </p>
-            </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="order-3 lg:order-2 lg:col-span-5">
             <div className="grid gap-4">
               {programContent.disciplines.map((discipline, index) =>
                 index === 0 ? (
-                  <article key={discipline.name} className="rounded-[var(--radius-lg)] bg-red p-6 shadow-[0_12px_30px_rgba(0,0,0,0.18)] sm:p-8">
+                  <article key={discipline.name} className="rounded-[var(--radius-lg)] bg-red !bg-[linear-gradient(90deg,#cc2e40_0%,#73000a_100%)] p-6 shadow-[0_12px_30px_rgba(0,0,0,0.18)] sm:p-8">
                     <div className="flex items-center justify-between gap-4">
                       <p className="text-[11px] font-medium uppercase tracking-[0.17em] text-white">
                         {discipline.kicker}
@@ -104,6 +98,16 @@ export function ProgramSection() {
                   </article>
                 ),
               )}
+            </div>
+          </div>
+          <div className="order-2 lg:order-3 lg:col-span-7 lg:row-start-2">
+            <div className="grid gap-4 border-l-2 border-red pl-5 sm:grid-cols-[1.1fr_0.9fr] sm:gap-8">
+              <p className="heading-support text-[clamp(1.7rem,2.8vw,2.5rem)] text-white">
+                {programContent.buildHeading}
+              </p>
+              <p className="text-[14px]/[1.7] text-white/65">
+                {programContent.buildNote}
+              </p>
             </div>
           </div>
         </div>

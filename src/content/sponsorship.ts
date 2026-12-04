@@ -1,31 +1,31 @@
 export const sponsorshipTiers = [
-  { name: "Cocky", price: "$10,000+", color: "#CC2E40", textColor: "#FFFFFF" },
-  { name: "Garnet", price: "$5,000+", color: "#73000A", textColor: "#FFFFFF" },
-  { name: "Black", price: "$2,500+", color: "#000000", textColor: "#FFFFFF" },
-  { name: "White", price: "$1,000+", color: "#FFFFFF", textColor: "#000000" },
   { name: "Blue", price: "$250+", color: "#466A9F", textColor: "#FFFFFF" },
+  { name: "White", price: "$1,000+", color: "#FFFFFF", textColor: "#000000" },
+  { name: "Black", price: "$2,500+", color: "#000000", textColor: "#FFFFFF" },
+  { name: "Garnet", price: "$5,000+", color: "#73000A", textColor: "#FFFFFF" },
+  { name: "Cocky", price: "$10,000+", color: "#CC2E40", textColor: "#FFFFFF" },
 ] as const;
 
 export const sponsorshipBenefits = [
   {
     label: "Logo on race car",
-    values: ["Large", "Medium", "Small", "—", "—"],
+    values: ["—", "—", "Small", "Medium", "Large"],
   },
   {
     label: "Logo on trailer",
-    values: ["Medium", "Small", "—", "—", "—"],
+    values: ["—", "—", "—", "Small", "Medium"],
   },
   {
     label: "Logo/name on T-shirt",
-    values: ["Large", "Large", "Medium", "Small", "—"],
+    values: ["—", "Small", "Medium", "Large", "Large"],
   },
   {
     label: "Logo/name on banner*",
-    values: ["Large", "Large", "Medium", "Small", "—"],
+    values: ["—", "Small", "Medium", "Large", "Large"],
   },
   {
     label: "Complimentary T-shirts",
-    values: ["4", "2", "1", "—", "—"],
+    values: ["—", "—", "1", "2", "4"],
   },
   {
     label: "Social media recognition with sponsor website link",
@@ -37,7 +37,7 @@ export const sponsorshipBenefits = [
   },
   {
     label: "Recognition on CCR meeting presentation slides",
-    values: ["Included", "Included", "Included", "Included", "—"],
+    values: ["—", "Included", "Included", "Included", "Included"],
   },
 ] as const;
 

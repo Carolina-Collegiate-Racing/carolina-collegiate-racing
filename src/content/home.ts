@@ -5,7 +5,7 @@ export const heroContent = {
   description:
     "A student-run motorsports organization at the University of South Carolina, bringing students together around racing and hands-on experience.",
   primaryCta: { label: "Partner with us", href: "/partners" },
-  secondaryCta: { label: "Support CCR", href: "https://connect.sc.edu/AG/sfp/cec/the-carolina-collegiate-racing-fund" },
+  fundraising: { percent: 17, goal: 50000, href: "https://connect.sc.edu/AG/sfp/cec/the-carolina-collegiate-racing-fund" },
   tertiaryCta: { label: "Explore the program", href: "#program" },
   facts: [
     { label: "Current participating in",
@@ -92,7 +92,7 @@ export const programContent = {
   roadAheadNote:
     "Competition dates and entries will be published when confirmed.",
   instagramCta: "Support our journey",
-  joinCta: { label: "Follow the build", href: "/join" },
+  joinCta: { label: "Follow the build", href: "https://www.instagram.com/carolinacollegiateracing/" },
 } as const;
 
 export const teamContent = {
@@ -120,7 +120,7 @@ export const teamContent = {
         "Communicate the build and build relationships across the motorsport community.",
     },
   ],
-  cta: { label: "Join the team", href: "/join" },
+  cta: { label: "Join the team", href: "https://tally.so/r/PR5LAd" },
   pageCta: { label: "More about the team", href: "/team" },
 } as const;
 
@@ -151,6 +151,28 @@ export const partnersContent = {
   packetNote: "PDF",
 } as const;
 
+export const opportunitiesContent = {
+  opportunitiesLabel: "Where you can help",
+  opportunitiesHeading: "There is work across the program.",
+  opportunities: [
+    {
+      title: "Engineering & build",
+      detail:
+        "Help prepare the car, understand its systems, and solve the problems that come with building a race program.",
+    },
+    {
+      title: "Operations & logistics",
+      detail:
+        "Keep the work organized, prepare equipment, and help the team operate like a race team.",
+    },
+    {
+      title: "Communications & partnerships",
+      detail:
+        "Share updates about the build and develop relationships with the motorsport community.",
+    },
+  ],
+} as const;
+
 export const joinContent = {
   index: "05",
   label: "Join CCR",
@@ -161,5 +183,5 @@ export const joinContent = {
     "Email the team with a short introduction and the areas that interest you. They can share current next steps.",
   emailCtaLabel: "Email CCR",
   instagramCtaLabel: "Follow on Instagram",
-  pageCta: { label: "Membership details", href: "/join" },
+  pageCta: { label: "Join CCR", href: "https://tally.so/r/PR5LAd" },
 } as const;

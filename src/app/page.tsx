@@ -1,4 +1,5 @@
 import { Hero } from "@/components/home/hero";
+import { OpportunitiesSection } from "@/components/home/opportunities-section";
 import { JoinSection } from "@/components/home/join-section";
 import { PartnersSection } from "@/components/home/partners-section";
 import { ProgramSection } from "@/components/home/program-section";
@@ -16,6 +17,7 @@ export default function Home() {
       <ProgramSection />
       <TeamSection />
       <PartnersSection />
+      <OpportunitiesSection />
       <JoinSection />
     </main>
   );

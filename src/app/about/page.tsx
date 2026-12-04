@@ -6,7 +6,8 @@ import { PageIntro } from "@/components/layout/page-intro";
 import { PageSection } from "@/components/layout/page-section";
 import { SectionScrollspy } from "@/components/layout/section-scrollspy";
 import { ArrowLink } from "@/components/ui/arrow-link";
-import { PhotoPlaceholder } from "@/components/ui/photo-placeholder";
+import { PhotoFigure } from "@/components/ui/photo-figure";
+import { teamPhotos } from "@/content/photos";
 import { aboutContent } from "@/content/home";
 import { aboutPage } from "@/content/pages";
 import { site, aboutSectionLinks } from "@/content/site";
@@ -144,9 +145,9 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <PhotoPlaceholder
-              label="Vehicle preparation"
-              aspectClassName="aspect-[16/10] lg:aspect-[4/3]"
+            <PhotoFigure
+              photo={teamPhotos.meetingDiscussion}
+              sizes="(min-width: 90rem) 32rem, (min-width: 64rem) 38vw, 91vw"
             />
           </div>
         </div>
@@ -218,7 +219,7 @@ export default function AboutPage() {
         }
         body="Membership is open to University of South Carolina students and faculty."
       >
-        <ArrowLink href="/join" variant="solid">
+        <ArrowLink href="https://tally.so/r/PR5LAd" variant="solid">
           Join CCR
         </ArrowLink>
         <ArrowLink href="/team" variant="light">

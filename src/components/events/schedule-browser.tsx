@@ -8,9 +8,12 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { ArrowLink } from "@/components/ui/arrow-link";
+import { SquareIconButton } from "@/components/ui/square-icon-button";
+import { useModalDismiss } from "@/components/ui/use-modal-dismiss";
 import {
   eventCategories,
   type EventCategory,
@@ -45,6 +48,21 @@ type EventTab = "upcoming" | "past";
 type EventView = "grid" | "list";
 type SortOption = "date-earliest" | "date-latest" | "name-az" | "name-za";
 
+const singleColumnQuery = "(max-width: 39.999rem)";
+
+function subscribeToSingleColumn(callback: () => void) {
+  const media = window.matchMedia(singleColumnQuery);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
+function getSingleColumn() {
+  return window.matchMedia(singleColumnQuery).matches;
+}
+
+function getServerSingleColumn() {
+  return false;
+}
 const statusLabels: Record<EventStatus, string> = {
   confirmed: "Confirmed",
   tentative: "Tentative",
@@ -283,10 +301,7 @@ function EventCard({
 }) {
   const isToday = isEventToday(event, now);
   const primaryAction = event.actions?.[0];
-  const hasImage = view === "list" && Boolean(event.image);
-  const listColumns = hasImage
-    ? "grid gap-4 p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(12rem,0.65fr)] lg:grid-cols-[minmax(0,1fr)_minmax(12rem,0.9fr)_11rem] lg:items-start"
-    : "grid gap-4 p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(14rem,0.9fr)] md:items-start";
+
 
   return (
     <article
@@ -295,7 +310,7 @@ function EventCard({
           ? "grayscale brightness-75 hover:grayscale-0 hover:brightness-100 hover:border-red"
           : "hover:border-red hover:shadow-[0_12px_30px_rgba(0,0,0,0.2)]"
       } ${view === "list"
-          ? listColumns
+          ? "grid gap-4 p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(14rem,0.9fr)] md:items-start"
           : "flex flex-col p-5 sm:p-6"
       }`}
     >
@@ -492,20 +507,7 @@ function EventCard({
             ) : null}
           </div>
 
-          {hasImage && event.image ? (
-            <div className="relative aspect-[4/3] min-h-28 self-center overflow-hidden rounded-[var(--radius-md)] bg-ink md:col-span-2 md:aspect-[16/7] lg:col-span-1 lg:col-start-3 lg:row-start-1 lg:aspect-[4/3]">
-              <Image
-                src={event.image.src}
-                alt={event.image.alt}
-                fill
-                sizes="(min-width: 1024px) 176px, (min-width: 768px) 50vw, 100vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
-              />
-              {/* <span className="absolute bottom-2 left-2 rounded-[var(--radius-sm)] bg-black/85 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-white/85">
-                Illustrative image
-              </span> */}
-            </div>
-          ) : null}
+
         </>
       )}
     </article>
@@ -522,6 +524,7 @@ function EventDialog({
   onClose: () => void;
 }) {
   const dialogRef = useRef<HTMLElement>(null);
+  const { phase, dismiss, finishDismiss } = useModalDismiss(onClose);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const googleCalendarUrl = createGoogleCalendarUrl(event, developmentFixture);
   const calendarEligible = isCalendarEligible(event);
@@ -550,7 +553,7 @@ function EventDialog({
     const onKeyDown = (keyboardEvent: KeyboardEvent) => {
       if (keyboardEvent.key === "Escape") {
         keyboardEvent.preventDefault();
-        onClose();
+        dismiss();
         return;
       }
       if (keyboardEvent.key !== "Tab" || !dialogRef.current) return;
@@ -589,7 +592,7 @@ function EventDialog({
       document.removeEventListener("keydown", onKeyDown);
       if (previousFocus?.isConnected) previousFocus.focus();
     };
-  }, [event.id, onClose]);
+  }, [event.id, dismiss]);
 
   const dateTimeLabel = endTime
     ? `${startDate}, ${startTime} – ${endTime}`
@@ -597,36 +600,31 @@ function EventDialog({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/80 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+      data-modal-phase={phase}
+      className="modal-backdrop fixed inset-0 z-[100] flex items-end justify-center p-0 sm:items-center sm:p-6"
       onMouseDown={(mouseEvent) => {
-        if (mouseEvent.target === mouseEvent.currentTarget) onClose();
+        if (mouseEvent.target === mouseEvent.currentTarget) dismiss();
       }}
     >
       <section
         ref={dialogRef}
         role="dialog"
+        data-reveal-region
+        onAnimationEnd={finishDismiss}
         aria-modal="true"
         aria-labelledby="event-dialog-title"
         tabIndex={-1}
-        className="max-h-[92dvh] w-full max-w-2xl overscroll-contain overflow-y-auto rounded-t-[var(--radius-lg)] border- border-white/20 bg-charcoal text-white shadow-[0_12px_30px_rgba(0,0,0,0.3)] sm:rounded-[var(--radius-lg)]"
+        className="modal-surface max-h-[92dvh] w-full max-w-2xl overscroll-contain overflow-y-auto rounded-t-[var(--radius-lg)] border- border-white/20 bg-charcoal text-white shadow-[0_12px_30px_rgba(0,0,0,0.3)] sm:rounded-[var(--radius-lg)]"
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/15 bg-charcoal/95 px-5 py-3 backdrop-blur sm:px-7">
+        <div data-reveal className="sticky top-0 z-10 flex items-center justify-between border-b border-white/15 bg-charcoal/95 px-5 py-3 backdrop-blur sm:px-7">
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-red">
             {event.category}
           </p>
-          <button
-            ref={closeButtonRef}
-            type="button"
-            onClick={onClose}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--radius-sm)] border-2 border-white/25 text-2xl leading-none text-white hover:bg-white hover:text-black focus-visible:outline-white"
-            aria-label="Close event details"
-          >
-            ×
-          </button>
+          <SquareIconButton ref={closeButtonRef} label="Close event details" icon="close" onClick={dismiss} />
         </div>
 
         {event.image ? (
-          <div className="relative aspect-[16/7] bg-ink">
+          <div data-reveal className="relative aspect-[16/7] bg-ink">
             <Image
               src={event.image.src}
               alt={event.image.alt}
@@ -641,7 +639,7 @@ function EventDialog({
         ) : null}
 
         <div className="p-5 sm:p-7">
-          <div className="flex flex-wrap gap-2">
+          <div data-reveal className="flex flex-wrap gap-2">
             <StatusBadge status={event.status} />
             {event.registration ? (
               <StatusBadge status={event.registration} variant="registration" />
@@ -649,15 +647,16 @@ function EventDialog({
           </div>
           <h2
             id="event-dialog-title"
+            data-reveal
             className="heading-section mt-4 text-[clamp(2rem,7vw,3.2rem)]"
           >
             {event.title}
           </h2>
-          <p className="mt-4 whitespace-pre-line text-[14px]/[1.7] text-white/75">
+          <p data-reveal className="mt-4 whitespace-pre-line text-[14px]/[1.7] text-white/75">
             {event.description}
           </p>
 
-          <dl className="mt-6 grid gap-5 border-y border-white/15 py-5 sm:grid-cols-2">
+          <dl data-reveal className="mt-6 grid gap-5 border-y border-white/15 py-5 sm:grid-cols-2">
             <div>
               <dt className="text-[10px] font-medium uppercase tracking-[0.16em] text-white/55">
                 Date & time
@@ -692,7 +691,7 @@ function EventDialog({
           </dl>
 
           {event.actions?.length ? (
-            <div className="mt-5">
+            <div data-reveal className="mt-5">
               <h3 className="mb-3 text-[10px] font-medium uppercase tracking-[0.16em] text-white/55">
                 Event actions
               </h3>
@@ -714,7 +713,7 @@ function EventDialog({
           ) : null}
 
           {calendarEligible ? (
-            <div className="mt-6 border-t border-white/15 pt-5">
+            <div data-reveal className="mt-6 border-t border-white/15 pt-5">
               <h3 className="mb-3 text-[10px] font-medium uppercase tracking-[0.16em] text-white/55">
                 Add to calendar
               </h3>
@@ -749,7 +748,7 @@ function EventDialog({
               ) : null}
             </div>
           ) : event.status === "cancelled" || event.status === "postponed" ? (
-            <p className="mt-5 border-t border-white/15 pt-4 text-[12px]/[1.6] text-white/60">
+            <p data-reveal className="mt-5 border-t border-white/15 pt-4 text-[12px]/[1.6] text-white/60">
               Calendar links are unavailable for {statusLabels[event.status].toLowerCase()} activities.
             </p>
           ) : null}
@@ -770,6 +769,8 @@ export function ScheduleBrowser({
   const [now, setNow] = useState(() => new Date(initialNow ?? 0));
   const [tab, setTab] = useState<EventTab>("upcoming");
   const [view, setView] = useState<EventView>("grid");
+  const singleColumn = useSyncExternalStore(subscribeToSingleColumn, getSingleColumn, getServerSingleColumn);
+  const activeView = singleColumn ? "grid" : view;
   const [categories, setCategories] = useState<EventCategory[]>([]);
   const [search, setSearch] = useState("");
   const [sortOption, setSortOption] = useState<SortOption | null>(null);
@@ -956,7 +957,7 @@ export function ScheduleBrowser({
               </label>
 
               <details className="group relative min-w-[10rem] flex-[1_1_11rem]">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-[var(--radius-sm)] border-2 border-white/20 px-3 text-[12px] text-white hover:border-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-11 list-none items-center justify-between gap-3 rounded-[var(--radius-sm)] border-2 border-white/20 px-3 text-[12px] text-white hover:border-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&::-webkit-details-marker]:hidden">
                   <span>
                     Category
                     {categories.length ? (
@@ -974,7 +975,7 @@ export function ScheduleBrowser({
                   {eventCategories.map((category) => (
                     <label
                       key={category}
-                      className="flex min-h-11 cursor-pointer items-center gap-3 rounded-[var(--radius-sm)] px-2 text-[12px] hover:bg-white/5"
+                      className="flex min-h-11 items-center gap-3 rounded-[var(--radius-sm)] px-2 text-[12px] hover:bg-white/5"
                     >
                       <input
                         type="checkbox"
@@ -1031,7 +1032,7 @@ export function ScheduleBrowser({
               </label>
 
               <div
-                className="grid gap-1.5"
+                className="hidden gap-1.5 sm:grid"
                 role="group"
                 aria-label="Event layout"
               >
@@ -1098,7 +1099,7 @@ export function ScheduleBrowser({
               role="tabpanel"
               aria-labelledby={`schedule-tab-${tab}`}
               className={
-                view === "grid"
+                activeView === "grid"
                   ? "grid items-start gap-4 sm:grid-cols-2 2xl:grid-cols-3"
                   : "grid gap-3"
               }
@@ -1108,7 +1109,7 @@ export function ScheduleBrowser({
                   key={event.id}
                   event={event}
                   now={now}
-                  view={view}
+                  view={activeView}
                   isPast={tab === "past"}
                   onOpen={setSelectedEvent}
                 />

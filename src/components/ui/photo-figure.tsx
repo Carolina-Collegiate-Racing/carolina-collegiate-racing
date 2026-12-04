@@ -1,30 +1,22 @@
 import Image from "next/image";
 import type { TeamPhoto } from "@/content/photos";
 
-type PhotoFigureProps = {
-  photo: TeamPhoto;
-  sizes: string;
-  captionClassName?: string;
-};
-
-export function PhotoFigure({
-  photo,
-  sizes,
-  captionClassName = "text-black/70",
-}: PhotoFigureProps) {
+export function PhotoFigure({ photo, sizes, className = "" }: { photo: TeamPhoto; sizes: string; className?: string }) {
   return (
-    <figure>
+    <figure className={`relative isolate overflow-hidden rounded-[var(--radius-md)] border border-white/10 bg-graphite ${className}`}>
       <Image
         src={photo.src}
         alt={photo.alt}
         width={photo.width}
         height={photo.height}
         sizes={sizes}
-        className="block h-auto w-full rounded-[var(--radius-md)] bg-graphite"
+        className="block h-full w-full object-cover"
       />
-      <figcaption className={`mt-3 text-sm font-medium ${captionClassName}`}>
-        {photo.caption}
-      </figcaption>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_43%,transparent_22%,rgba(0,0,0,0.7)_100%)]"
+      />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-4 rounded-[var(--radius-sm)] border border-white/25" />
     </figure>
   );
 }

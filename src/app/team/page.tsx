@@ -123,7 +123,7 @@ export default function TeamPage() {
         >
           Email CCR
         </ArrowLink>
-        <ArrowLink href="/join" variant="light">
+        <ArrowLink href="https://tally.so/r/PR5LAd" variant="light">
           Membership details
         </ArrowLink>
       </CtaSection>

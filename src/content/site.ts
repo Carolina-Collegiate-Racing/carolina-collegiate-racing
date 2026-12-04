@@ -14,7 +14,6 @@ export const primaryNav = [
   { label: "Partners", href: "/partners" },
   { label: "Gallery", href: "/gallery" },
   { label: "About", href: "/about" },
-  { label: "Discord", href: "https://discord.com/invite/uErnfyyV3z" },
 ] as const;
 
 export const mobileNav = [
@@ -24,8 +23,7 @@ export const mobileNav = [
   { label: "Partners", href: "/partners" },
   { label: "Gallery", href: "/gallery" },
   { label: "About", href: "/about" },
-  { label: "Join CCR", href: "/join" },
-  { label: "Discord", href: "https://discord.com/invite/uErnfyyV3z" },
+  { label: "Join CCR", href: "https://tally.so/r/PR5LAd" },
   { label: "Garnet Gate", href: "https://garnetgate.sa.sc.edu/organization/ccr" },
 ] as const;
 
@@ -36,8 +34,7 @@ export const footerNav = [
   { label: "Partners", href: "/partners" },
   { label: "Gallery", href: "/gallery" },
   { label: "About", href: "/about" },
-  { label: "Join CCR", href: "/join" },
-  { label: "Discord", href: "https://discord.com/invite/uErnfyyV3z" },
+  { label: "Join CCR", href: "https://tally.so/r/PR5LAd" },
   { label: "Garnet Gate", href: "https://garnetgate.sa.sc.edu/organization/ccr" },
 ] as const;
 
@@ -47,6 +44,8 @@ export const homeSectionLinks = [
   { id: "program", label: "Program" },
   { id: "team", label: "Team" },
   { id: "partners", label: "Sponsor Us" },
+  { id: "opportunities", label: "Ways to contribute" },
+  { id: "join", label: "Join CCR" },
 ] as const;
 
 export const aboutSectionLinks = [
@@ -82,19 +81,13 @@ export const partnersSectionLinks = [
   { id: "contact-cta", label: "Sponsorship" },
 ] as const;
 
-export const joinSectionLinks = [
-  { id: "top", label: "Join CCR" },
-  { id: "opportunities", label: "Ways to contribute" },
-  { id: "how-to-join", label: "Getting involved" },
-] as const;
-
 export const gallerySectionLinks = [
   { id: "top", label: "Gallery" },
-  { id: "gallery", label: "Photo & video" },
+  { id: "gallery", label: "Albums" },
 ] as const;
 
 export const contact = {
-  email: "carolinacollegiateracing@gmail.com",
+  email: "soracing@mailbox.sc.edu",
   instagramHandle: "@carolinacollegiateracing",
   instagramUrl: "https://www.instagram.com/carolinacollegiateracing/",
   generalSubject: "General inquiry — Carolina Collegiate Racing",

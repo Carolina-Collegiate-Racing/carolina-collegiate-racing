@@ -49,9 +49,8 @@ export function TeamSection() {
 
           <div className="lg:col-span-6">
             <PhotoFigure
-              photo={teamPhotos.meetingDiscussion}
+              photo={teamPhotos.recruitment}
               sizes="(min-width: 90rem) 40rem, (min-width: 64rem) 45vw, 91vw"
-              captionClassName="text-white/80"
             />
           </div>
         </div>
