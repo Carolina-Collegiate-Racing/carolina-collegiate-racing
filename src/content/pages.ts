@@ -29,12 +29,6 @@ export const aboutPage = {
   secondaryCta: { label: "Join CCR", href: "https://tally.so/r/PR5LAd" },
 } as const;
 
-const placeholderTeamMembers = ["01", "02", "03", "04"].map((id) => ({
-  id,
-  name: "Name placeholder",
-  position: "Position placeholder",
-}));
-
 export const teamPage = {
   index: "02",
   label: "Team",
@@ -70,17 +64,6 @@ export const teamPage = {
   rosterHeading: "Meet the team.",
   rosterBody:
     "Names, positions, and portraits are placeholders until confirmed team information and photos are available.",
-  rosterGroups: [
-    { id: "exec", name: "Executive Board", members: placeholderTeamMembers },
-    { id: "business", name: "Business", members: placeholderTeamMembers },
-    { id: "marketing", name: "Marketing", members: placeholderTeamMembers },
-    { id: "technical", name: "Technical", members: placeholderTeamMembers },
-    { id: "trackside-operations", name: "Trackside Operations", members: placeholderTeamMembers },
-    { id: "race-engineers", name: "Race Engineers/Strategists", members: placeholderTeamMembers },
-    { id: "sim-team", name: "Sim Team", members: placeholderTeamMembers },
-    { id: "safety", name: "Safety", members: placeholderTeamMembers },
-    { id: "driver-controls", name: "Driver Controls/Drivers", members: placeholderTeamMembers },
-  ],
   photoLabel: "Team portrait",
   workshopLabel: "Workshop and preparation",
   primaryCta: { label: "Join the team", href: "https://tally.so/r/PR5LAd" },

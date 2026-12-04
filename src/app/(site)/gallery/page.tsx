@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AlbumGallery } from "@/components/gallery/album-gallery";
 import { PageSection } from "@/components/layout/page-section";
 import { SectionScrollspy } from "@/components/layout/section-scrollspy";
-import { galleryAlbums } from "@/content/albums";
+import { getGalleryAlbums } from "@/lib/cms/data";
 import { galleryPage } from "@/content/pages";
 import { gallerySectionLinks } from "@/content/site";
 
@@ -11,13 +11,14 @@ export const metadata: Metadata = {
   description: "Browse Carolina Collegiate Racing photo albums by activity.",
 };
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const albums = await getGalleryAlbums();
   return (
     <main id="main-content">
       <SectionScrollspy items={gallerySectionLinks} />
       <div id="top">
         <PageSection id="gallery" tone="black" label={galleryPage.label} title={galleryPage.title} compact>
-          <AlbumGallery albums={galleryAlbums} />
+          {albums.length ? <AlbumGallery albums={albums} /> : <p className="text-white/70">Albums coming soon.</p>}
         </PageSection>
       </div>
     </main>

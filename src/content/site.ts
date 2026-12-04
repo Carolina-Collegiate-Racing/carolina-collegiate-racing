@@ -56,19 +56,6 @@ export const aboutSectionLinks = [
   { id: "engineering", label: "Engineering" },
 ] as const;
 
-export const teamSectionLinks = [
-  { id: "member-profiles", label: "Our Roster" },
-  { id: "exec", label: "Executive Board" },
-  { id: "business", label: "Business" },
-  { id: "marketing", label: "Marketing" },
-  { id: "technical", label: "Technical" },
-  { id: "trackside-operations", label: "Trackside operations" },
-  { id: "race-engineers", label: "Race Engineers/Strategists" },
-  { id: "sim-team", label: "Sim Team" },
-  { id: "safety", label: "Safety" },
-  { id: "driver-controls", label: "Driver Controls/Drivers" },
-] as const;
-
 export const scheduleSectionLinks = [
   { id: "calendar", label: "Calendar" },
   { id: "updates-cta", label: "Follow us" },
@@ -105,3 +92,6 @@ export const sponsorship = {
 export function mailto(subject: string = contact.generalSubject) {
   return `mailto:${contact.email}?subject=${encodeURIComponent(subject)}`;
 }
+
+// The donation destination stays static; only progress and goal belong in the CMS.
+export const fundraisingLink = "https://connect.sc.edu/AG/sfp/cec/the-carolina-collegiate-racing-fund";

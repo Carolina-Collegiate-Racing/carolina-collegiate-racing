@@ -4,9 +4,12 @@ import { GradientHeadingText } from "@/components/ui/gradient-heading-text";
 import { FundraisingGauge } from "@/components/home/fundraising-gauge";
 import { HeroParallaxImage } from "@/components/home/hero-parallax-image";
 import { heroContent } from "@/content/home";
+import { fundraisingLink } from "@/content/site";
+import { getFundraisingProgress } from "@/lib/cms/data";
 import { teamPhotos } from "@/content/photos";
 
-export function Hero() {
+export async function Hero() {
+  const fundraising = await getFundraisingProgress();
   return (
     <section
       id="top"
@@ -88,7 +91,7 @@ export function Hero() {
           </div>
         </div>
           <div className="flex justify-center lg:-mr-[38px] lg:mb-10 lg:self-end lg:justify-end" data-reveal>
-            <FundraisingGauge {...heroContent.fundraising} />
+            {fundraising ? <FundraisingGauge {...fundraising} href={fundraisingLink} /> : null}
           </div>
         </div>
 

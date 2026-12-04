@@ -129,13 +129,21 @@ For straightforward changes, proceed directly.
 
 The initial website may use local structured data.
 
-Future content management should support:
-- Team member profiles
-- Vehicles and technical specifications
-- Sponsors and partnerships
-- News and announcements
-- Events and race results
-- Photography and media
+The owner-approved CMS scope is limited to:
+- Events and schedule records.
+- Gallery albums and their photos, captions, and credits.
+- Team roster groups, members, positions, portraits, and team photo.
+- Fundraising progress percentage and goal.
+
+Keep all other content static, including sponsorship information, About content,
+contact details, social links, navigation, general page copy, and the donation
+destination. Do not expand CMS scope without the owner's request.
+
+`src/lib/cms/models.ts` defines the website contracts; `src/lib/cms/data.ts`
+reads and validates published Sanity data with a 30-second cache.
+`sanity/schema-types.mjs` defines the four approved document types registered
+in `sanity.config.ts`. Studio lives at `/studio`. See README.md for setup,
+verification, migration, and publication requirements.
 
 Prefer modular data access patterns so local data can later be replaced by Sanity CMS or external APIs without extensive redesign.
 

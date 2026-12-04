@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { getTeamRoster } from "@/lib/cms/data";
 import { CtaSection } from "@/components/layout/cta-section";
 import { PageSection } from "@/components/layout/page-section";
 import { SectionScrollspy } from "@/components/layout/section-scrollspy";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { PhotoPlaceholder } from "@/components/ui/photo-placeholder";
 import { teamPage } from "@/content/pages";
-import { contact, mailto, teamSectionLinks } from "@/content/site";
+import { contact, mailto } from "@/content/site";
 import { GradientHeadingText } from "@/components/ui/gradient-heading-text";
 
 export const metadata: Metadata = {
@@ -14,7 +16,12 @@ export const metadata: Metadata = {
     "Contribution areas, membership information, and team updates from Carolina Collegiate Racing at the University of South Carolina.",
 };
 
-export default function TeamPage() {
+export default async function TeamPage() {
+  const roster = await getTeamRoster();
+  const teamSectionLinks = [
+    { id: "member-profiles", label: "Our Roster" },
+    ...roster.groups.map((group) => ({ id: group.id, label: group.name })),
+  ];
   return (
     <main id="main-content">
       <SectionScrollspy items={teamSectionLinks} />
@@ -37,16 +44,18 @@ export default function TeamPage() {
         tone="black"
         label={teamPage.rosterLabel}
         title={teamPage.rosterHeading}
-        intro={teamPage.rosterBody}
+        intro={roster.isPlaceholder ? teamPage.rosterBody : undefined}
       >
         <div className="space-y-12 sm:space-y-14">
-            <PhotoPlaceholder
-              label={teamPage.photoLabel}
-              aspectClassName="aspect-[21/9]"
-            />
+            {roster.photo ? (
+              <Image src={roster.photo.src} alt={roster.photo.alt} width={roster.photo.width} height={roster.photo.height} sizes="(min-width: 90rem) 80rem, 92vw" className="aspect-[21/9] w-full rounded-[var(--radius-md)] object-cover" />
+            ) : roster.isPlaceholder ? (
+              <PhotoPlaceholder label={teamPage.photoLabel} aspectClassName="aspect-[21/9]" />
+            ) : null}
           </div>
         <div className="space-y-12 sm:space-y-14 mt-12 ">
-          {teamPage.rosterGroups.map((group) => (
+          {roster.groups.length === 0 ? <p className="text-white/70">Team roster coming soon.</p> : null}
+          {roster.groups.map((group) => (
             <section
               key={group.id}
               id={group.id}
@@ -71,11 +80,13 @@ export default function TeamPage() {
                   <li key={member.id}>
                     <figure className="transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                       <div
-                        role="img"
-                        aria-label={`Portrait placeholder for ${member.name}`}
+                        role={member.portrait ? undefined : "img"}
+                        aria-label={member.portrait ? undefined : `Portrait unavailable for ${member.name}`}
                         className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-md)] bg-graphite"
                       >
-                        <svg
+                        {member.portrait ? (
+                          <Image src={member.portrait.src} alt={member.portrait.alt} fill sizes="(min-width: 90rem) 18rem, (min-width: 40rem) 23vw, 44vw" className="object-cover" />
+                        ) : <svg
                           aria-hidden="true"
                           viewBox="0 0 180 300"
                           preserveAspectRatio="xMidYMax slice"
@@ -86,7 +97,7 @@ export default function TeamPage() {
                             d="M22 330v-34c0-57 25-97 68-97s68 40 68 97v34H22Z"
                             fill="#343438"
                           />
-                        </svg>
+                        </svg>}
                       </div>
                       <figcaption className="lg:pl-2 mt-4">
                         <p className="font-display text-[1.2rem] leading-none text-white uppercase sm:text-[1.4rem]">

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import type { GalleryAlbum } from "@/content/albums";
+import type { GalleryAlbum } from "@/lib/cms/models";
 import { AlbumViewer } from "./album-viewer";
 import { GalleryNavigation, wrapIndex } from "./gallery-controls";
 

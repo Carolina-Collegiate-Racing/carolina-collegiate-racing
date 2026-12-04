@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { createPortal } from "react-dom";
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import type { GalleryPhoto } from "@/content/albums";
+import type { GalleryPhoto } from "@/lib/cms/models";
 
 type Point = { x: number; y: number };
 type View = Point & { zoom: number };

@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local diagnostic output
+.audit-local.json
+/sanity-schema.json

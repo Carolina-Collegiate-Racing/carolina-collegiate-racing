@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { SquareIconButton } from "@/components/ui/square-icon-button";
 import { useModalDismiss } from "@/components/ui/use-modal-dismiss";
-import type { GalleryAlbum } from "@/content/albums";
+import type { GalleryAlbum } from "@/lib/cms/models";
 import { GalleryNavigation, wrapIndex } from "./gallery-controls";
 import { ZoomablePhoto } from "./zoomable-photo";
 import "./album-viewer.css";

@@ -5,7 +5,6 @@ export const heroContent = {
   description:
     "A student-run motorsports organization at the University of South Carolina, bringing students together around racing and hands-on experience.",
   primaryCta: { label: "Partner with us", href: "/partners" },
-  fundraising: { percent: 17, goal: 50000, href: "https://connect.sc.edu/AG/sfp/cec/the-carolina-collegiate-racing-fund" },
   tertiaryCta: { label: "Explore the program", href: "#program" },
   facts: [
     { label: "Current participating in",

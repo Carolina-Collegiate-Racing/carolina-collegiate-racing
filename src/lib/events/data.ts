@@ -1,13 +1,11 @@
 import "server-only";
 import { connection } from "next/server";
-import type { ScheduleEvent } from "@/lib/events/schema";
-
-const publishedEvents: ScheduleEvent[] = [];
+import { getEvents } from "@/lib/cms/data";
 
 export async function getScheduleData() {
   if (
     process.env.NODE_ENV === "development" &&
-    process.env.CCR_DISABLE_EVENT_FIXTURE !== "true"
+    process.env.CCR_ENABLE_EVENT_FIXTURE === "true"
   ) {
     await connection();
     const { getDevelopmentEventFixtures, getEasternDate } = await import(
@@ -20,6 +18,8 @@ export async function getScheduleData() {
       isDevelopmentFixture: true,
     };
   }
+
+  const publishedEvents = await getEvents();
 
   if (publishedEvents.length === 0) {
     return {

@@ -1,8 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
-import { ScrollReveal } from "@/components/layout/scroll-reveal";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -91,17 +88,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${anton.variable} ${gilroy.variable}`}>
       <body className="flex min-h-full flex-col bg-black font-sans text-white antialiased">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-3 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.14em] focus:text-black"
-        >
-          Skip to content
-        </a>
-        <SiteHeader />
-        <div className="flex flex-1 flex-col">
-          <ScrollReveal>{children}</ScrollReveal>
-        </div>
-        <SiteFooter />
+        {children}
       </body>
     </html>
   );

@@ -1,26 +1,6 @@
 import { teamPhotos } from "@/content/photos";
 
-export type GalleryPhoto = {
-  id: string;
-  src: string;
-  width: number;
-  height: number;
-  alt: string;
-  caption: string;
-  placeholder?: boolean;
-  credit?: {
-    name: string;
-    source: string;
-    license?: { name: string; url: string };
-  };
-};
-
-export type GalleryAlbum = {
-  id: string;
-  title: string;
-  description: string;
-  photos: readonly GalleryPhoto[];
-};
+import type { GalleryAlbum } from "@/lib/cms/models";
 
 const racingLicense = {
   name: "CC BY 2.0",
