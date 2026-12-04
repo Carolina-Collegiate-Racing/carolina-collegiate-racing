@@ -896,7 +896,7 @@ export function ScheduleBrowser({
       ) : null}
 
       {events.length === 0 ? (
-        <div className="rounded-[var(--radius-lg)] border border-white/15 bg-white p-5 shadow-[0_12px_30px_rgba(0,0,0,0.08)] sm:p-7">
+        <div className="rounded-[var(--radius-lg)] border border-white/15 bg-graphite p-5 shadow-[0_12px_30px_rgba(0,0,0,0.08)] sm:p-7">
           <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/50">
             {emptyLabel}
           </p>
