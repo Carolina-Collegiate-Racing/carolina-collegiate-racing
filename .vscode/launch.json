@@ -11,6 +11,17 @@
         "reveal": "always",
         "panel": "dedicated"
       }
+    }, 
+    {
+      "name": "Tunnel to Cloudflare",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"${workspaceFolder}\\.vscode\\cloudflare-tunnel.ps1\"",
+      "cwd": "${workspaceFolder}",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
     }
   ]
 }
