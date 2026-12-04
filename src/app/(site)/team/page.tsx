@@ -118,10 +118,10 @@ export default async function TeamPage() {
                       </div>
                       <figcaption className="mt-4 flex items-start justify-between gap-2 lg:pl-2">
                         <div className="min-w-0">
-                          <p className="font-display text-[1.2rem] leading-none text-white uppercase sm:text-[1.4rem]">
+                          <p className="font-bold text-[1.2rem] leading-none text-white uppercase sm:text-[1.1rem]">
                             {member.name}
                           </p>
-                          <p className="mt-1.5 text-[12px]/[1.4] font-medium text-white/65">
+                          <p className="mt-2 text-[11px]/[1.4] font-medium uppercase tracking-[0.12em] text-white/55">
                             {member.position}
                           </p>
                         </div>
